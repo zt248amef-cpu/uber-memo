@@ -134,7 +134,19 @@ function App() {
           <p>📍 エリア: {memo.area}</p>
           <p>💰 報酬: {memo.reward}円</p>
           <p>🚴 距離: {memo.distance}km</p>
-          <p>🔥 距離単価: {memo.unitPrice}円/km</p>
+         <p
+  style={{
+    color:
+      Number(memo.unitPrice) >= 250
+        ? "green"
+        : Number(memo.unitPrice) >= 180
+        ? "orange"
+        : "red",
+    fontWeight: "bold",
+  }}
+>
+  🔥 距離単価: {memo.unitPrice}円/km
+</p>
 
           <button
             onClick={() => deleteMemo(index)}
