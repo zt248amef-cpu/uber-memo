@@ -14,12 +14,13 @@ function App() {
 
   return [];
 });
-  const saveMemo = () => {
+const saveMemo = () => {
   const newMemo = {
     shop,
     area,
     reward,
     distance,
+    unitPrice: (Number(reward) / Number(distance)).toFixed(0),
   };
 
   setMemos([...memos, newMemo]);
@@ -78,6 +79,7 @@ useEffect(() => {
     <p>エリア: {memo.area}</p>
     <p>報酬: {memo.reward}</p>
     <p>距離: {memo.distance}</p>
+    <p>距離単価: {memo.unitPrice}円/km</p>
     
     <button
   onClick={() => {
